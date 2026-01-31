@@ -1,3 +1,11 @@
+
+#define KEY0 0
+#define KEY1 1
+#define KEY2 2
+
+#define longPress 1
+#define shortSress 2
+
 // Function to extract bits between indices `start` and `end` (inclusive)
 // Parameters:
 //   value  - The 32-bit value from which the bits will be extracted
@@ -14,3 +22,5 @@ unsigned short extract_bits(unsigned int value, int start, int end);
 //             - 0: least significant byte (LSB), 1: next byte, etc.
 // No return value; output is sent directly to LEDs
 void represent_on_leds(unsigned int res, int position);
+
+int CheckAndClearButton(int btn_index, int press_type);

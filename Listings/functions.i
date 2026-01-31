@@ -5,6 +5,8 @@
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/functions.c" 2
+extern volatile int buttons_flag;
+
 // Function to extract bits between the indices `start` and `end` (inclusive)
 unsigned short extract_bits(unsigned int value, int start, int end) {
     // Ensure the `start` index is greater than or equal to `end`,
@@ -44,5 +46,16 @@ void represent_on_leds(unsigned int res, int position) {
     // Output the extracted byte to the LEDs
     LED_Out(aus);
 }
-# 93 "Source/functions.c"
+# 52 "Source/functions.c"
+int CheckAndClearButton(int btn_index, int press_type) {
+    int shift = btn_index * 4;
+
+    if ((buttons_flag >> shift) & press_type) {
+        // if the button is pressed the flag is erased first!
+        buttons_flag &= ~(press_type << shift);
+        return 1;
+    }
+    return 0;
+}
+# 115 "Source/functions.c"
 //se dice ON per X secondi, devi mettere X secondi dentro il MR0

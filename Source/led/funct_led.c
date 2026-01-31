@@ -102,3 +102,4 @@ void LED_Out_Range(unsigned int value, uint8_t from_led_num, uint8_t to_led_num)
 	
 	led_value = LPC_GPIO2->FIOPIN;
 }
+

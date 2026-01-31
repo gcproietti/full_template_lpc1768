@@ -1,20 +1,11 @@
 /*----------------------------------------------------------------------------
  * Name:    sample.c
- * Purpose: to control led through debounced buttons and Joystick
- * - key1 switches on the led at the left of the current led on, 
- * - it implements a circular led effect,
- * - joystick UP function returns to initial configuration (led11 on) .
- * Note(s): this version supports the LANDTIGER Emulator
- * Author:  Paolo BERNARDI - PoliTO - last modified 15/12/2020
- *----------------------------------------------------------------------------
- *
- * This software is supplied "AS IS" without warranties of any kind.
- *
- * Copyright (c) 2017 Politecnico di Torino. All rights reserved.
+ * Purpose: Control LED through buttons/joystick with Integrated Hardware Test
+ * (Uses ONLY provided libraries: timer.h, led.h, button.h)
  *----------------------------------------------------------------------------*/
                   
 #include <stdio.h>
-#include "LPC17xx.h"                    /* LPC17xx definitions                */
+#include "LPC17xx.h"                    
 #include "led/led.h"
 #include "button_EXINT/button.h"
 #include "timer/timer.h"
@@ -23,45 +14,67 @@
 #include "sample.h"
 
 #ifdef SIMULATOR
-extern uint8_t ScaleFlag; // <- ScaleFlag needs to be visible in order for the emulator to find the symbol
+extern uint8_t ScaleFlag; 
 #endif
+
+/* EXTERNAL FLAG FOR THE BUTTONS (KEY)
+ * Definite in IRQ_button.c / lib_button.c
+ */
+extern volatile int buttons_flag;
+
+/*----------------------------------------------------------------------------
+  Funzione Helper: Delay usando le funzioni di libreria del Timer
+  Nota: Assume PCLK = 25MHz (1 ms = 25000 ticks)
+ *----------------------------------------------------------------------------*/
+void delay_ms_lib(uint32_t ms) {
+    uint32_t total_ticks = ms * 25000;
+    
+    /* 1. Resetta il timer (TCR = 0x02, bit reset alto) */
+    reset_timer(0);
+    
+    /* 2. Abilita il timer (TCR = 0x01, rimuove reset e abilita conteggio) */
+    enable_timer(0);
+    
+    /* 3. Attesa attiva usando la funzione di lettura */
+    while(get_timer_value(0) < total_ticks);
+}
 
 /*----------------------------------------------------------------------------
   Main Program
  *----------------------------------------------------------------------------*/
 int main (void) {
     
-    SystemInit();                                   /* System Initialization (i.e., PLL)  */
-        
-    /* LED Initialization */
-    LED_init();                                     
+    int i;
     
-    /* BUTTON Initialization */
-    BUTTON_init();                                  
-    
-    /* Joystick Initialization */
-    joystick_init();                                
-    
-    /* RIT Initialization */
-    // Inizializza il RIT per il debouncing (es. 50ms = 0x004C4B40 ticks a 100MHz/4)
+    SystemInit();  /* Inizializzazione Sistema */
+    LED_init();    /* Init LED */
+		BUTTON_init(); /* Abilita interrupt pulsanti */
+		joystick_init();                
+    /* RIT: Necessario per il debouncing (riabilitazione interrupt bottoni) */
     init_RIT(0x004C4B40); 
-    enable_RIT();                                   /* Abilita il RIT */
+    enable_RIT();
+    /* -------------------------------------------------------------------------
+       FASE 2: TEST INTERATTIVO PULSANTI
+       Usa le variabili globali down_x impostate dagli handler in IRQ_button.c
+       ------------------------------------------------------------------------- */
     
-    /* TIMER0 Initialization */
-    // Imposta il Timer 0 per generare un interrupt ogni 1 secondo
-    // Parametri: TimerNum, MatchReg, SRImatchReg (1=Int, 3=Int+Reset), Interval (s)
-    // Nota: La funzione init_timer moltiplica Interval * 25MHz internamente.
-    init_timer(TIMER0, 0, 3, 1);                    /* 3 = Interrupt + Reset on Match */
-    enable_timer(TIMER0);                           /* Abilita il Timer 0 */
+  
+    if(CheckAndClearButton(KEY0,shortSress)) {
+        LED_On(0);
+    }else if(CheckAndClearButton(KEY0,longPress)){
+				LED_On(1);
+		}
+    
+    /* Timer 0: Configurazione definitiva con Interrupt (1 secondo) */
+    /* Parametri: Timer 0, MatchReg 0, MCR=3 (Int+Reset), Interval=1s */
+    //init_timer(0, 0, 3, 1);                            
+    //enable_timer(0);          
 
-    /* Power Management Configuration
-       Imposta il processore in modalità power-down quando in attesa
-    */
-    LPC_SC->PCON |= 0x1;                            /* power-down mode */
+    /* Power Management */
+    LPC_SC->PCON |= 0x1;           
     LPC_SC->PCON &= 0xFFFFFFFFD;                        
         
-    while (1) {                                     /* Loop forever */    
-        __ASM("wfi");                               /* Wait For Interrupt */
+    while (1) {      
+        __ASM("wfi");              
     }
-
 }

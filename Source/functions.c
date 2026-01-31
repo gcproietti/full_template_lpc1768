@@ -1,3 +1,5 @@
+extern volatile int buttons_flag;
+
 // Function to extract bits between the indices `start` and `end` (inclusive)
 unsigned short extract_bits(unsigned int value, int start, int end) {
     // Ensure the `start` index is greater than or equal to `end`, 
@@ -36,6 +38,26 @@ void represent_on_leds(unsigned int res, int position) {
 
     // Output the extracted byte to the LEDs
     LED_Out(aus);
+}
+
+/* 
+ * Function to check and clear the flag for the buttons.
+ * Parameters:
+ *   - btn_index: selected button (KEY) (0 or 1 or 2)
+ *   - press_type: type of pressure (long = 2 or short = 1 press).
+ * Return:
+ *   - 1 : the button is pressend (and the flag is erased)
+ *   - 0 : the button is not pressend
+ */
+int CheckAndClearButton(int btn_index, int press_type) {
+    int shift = btn_index * 4;
+    
+    if ((buttons_flag >> shift) & press_type) {
+        // if the button is pressed the flag is erased first!
+        buttons_flag &= ~(press_type << shift);
+        return 1;
+    }
+    return 0;
 }
 
 /*
