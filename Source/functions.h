@@ -3,8 +3,6 @@
 #define KEY1 1
 #define KEY2 2
 
-#define longPress 1
-#define shortSress 2
 #define longPress 2
 #define shortPress 1
 
