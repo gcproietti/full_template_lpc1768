@@ -55,8 +55,8 @@ void reset_RIT( void )
 	return;
 }
 
-uint32_t set_RIT_with_period ( uint32_t Period ){
-return init_RIT ( Period * 25000000 );
+uint32_t set_RIT_with_period ( double Period ){
+	return init_RIT ( (uint32_t)(Period * 25000000));
 }
 
 

@@ -24,11 +24,25 @@
 
 void TIMER0_IRQHandler (void)
 {
-	if(LPC_TIM0->IR & 1) 			 // MR0
-	{ 
-		// your code
-		LPC_TIM0->IR = 1;				 //clear interrupt flag
-	}
+if(LPC_TIM0->IR & 1) 
+    { 
+        /* --- INIZIO CODICE AGGIUNTO --- */
+        
+        static int flash_state = 0; // Variabile statica: mantiene il valore tra le chiamate
+
+        if(flash_state == 0) {
+            LED_OnAll();    // Accendi tutto
+            flash_state = 1;
+        } 
+        else {
+            LED_OffAll();   // Spegni tutto
+            flash_state = 0;
+        }
+
+        /* --- FINE CODICE AGGIUNTO --- */
+
+        LPC_TIM0->IR = 1;   // Chiudi la chiamata (pulisci la bandierina dell'interrupt)
+    }
 	else if(LPC_TIM0->IR & 2){ // MR1
 		// your code	
 		LPC_TIM0->IR = 2;				 // clear interrupt flag 

@@ -5,6 +5,8 @@
 
 #define longPress 1
 #define shortSress 2
+#define longPress 2
+#define shortPress 1
 
 // Function to extract bits between indices `start` and `end` (inclusive)
 // Parameters:

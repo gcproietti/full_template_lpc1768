@@ -19,6 +19,7 @@ extern void enable_RIT( void );
 extern void disable_RIT( void );
 extern void reset_RIT( void );
 unsigned int get_RIT_value();
+extern uint32_t set_RIT_with_period ( double Period );
 /* IRQ_RIT.c */
 extern void RIT_IRQHandler (void);
 

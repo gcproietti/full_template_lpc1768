@@ -40,9 +40,7 @@ volatile int buttons_flag = 0x000;
 
 	/* Variabili Globali */
 
-int const long_press_count_1 = 0;		// => count = x / 50ms ; where x = time long press
-//int const long_press_count_2 = 0;  
-
+int const long_press_count_1 = 50;		// => count = x / 50ms ; where x = time long press
 
 /******************************************************************************
 ** Function name:		RIT_IRQHandler
@@ -70,12 +68,12 @@ void RIT_IRQHandler(void)
 				case 2:				
 					// short press
 				  	// your_code
-				buttons_flag |= 0x001;	//KEY0 FLAG
+				buttons_flag = 0x001;	//KEY0 FLAG
 					toRelease_down_0 = 1;
 					break;
 				case long_press_count_1:					
 					// your code here (for long press)
-					buttons_flag |= 0x002;	//KEY0 FLAG				
+					buttons_flag = 0x002;	//KEY0 FLAG				
 					break;
 				default:
 					break;
@@ -103,12 +101,12 @@ void RIT_IRQHandler(void)
 				case 2:
 					// short press
 					// your code here
-					buttons_flag |= 0x010;	//KEY1 FLAG
+					buttons_flag = 0x010;	//KEY1 FLAG
 					toRelease_down_1=1;
 					break;
 				case long_press_count_1:
 					// your code here (for long press)
-					buttons_flag |= 0x020;	//KEY1 FLAG
+					buttons_flag = 0x020;	//KEY1 FLAG
 					break;
 				default:
 					break;
@@ -136,12 +134,12 @@ void RIT_IRQHandler(void)
 				case 2:
 					// short press
 					// your code here
-					buttons_flag |= 0x100;	//KEY2 FLAG
+					buttons_flag = 0x100;	//KEY2 FLAG
 					toRelease_down_2=1;
 					break;
 				case long_press_count_1:
 					// your code here (for long press)
-					buttons_flag |= 0x200;	//KEY2 FLAG
+					buttons_flag = 0x200;	//KEY2 FLAG
 					break;
 				default:
 					break;
