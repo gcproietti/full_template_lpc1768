@@ -14,12 +14,8 @@ extern volatile int buttons_flag;
    EXTERNAL ASM FUNCTIONS DEFINITIONS
    (Definite in ASM_functs.s)
    ------------------------------------------------------------------------- */
-extern int next_state(int state, int mask,int* mem_dest);
-extern int CheckAndClearButton(int btn_index, int press_type);
-int volatile state = 174;
-int volatile mask = 174;
-int dest = 0;
-int* mem_dest = &dest;
+
+
 /*----------------------------------------------------------------------------
   Main Program
  *----------------------------------------------------------------------------*/
@@ -31,13 +27,6 @@ int main (void) {
 	
 		set_RIT_with_period(0.05);
     enable_RIT();
-	int contro = 0;
-while(1){	
-	 contro = CheckAndClearButton(0,shortPress);	
-	if(contro){
-			state = next_state(state,mask,mem_dest);
-			LED_Out(state);
-		}
-	
-	}
+
+while(1){	}
 }
