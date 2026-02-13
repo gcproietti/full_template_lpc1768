@@ -5,6 +5,10 @@
 
 #define longPress 2
 #define shortPress 1
+/* Flag volatile aggiornato da IRQ_RIT.c quando i pulsanti sono debouncati */
+extern volatile int buttons_flag;
+
+extern unsigned short AD_current; 
 
 // Function to extract bits between indices `start` and `end` (inclusive)
 // Parameters:
