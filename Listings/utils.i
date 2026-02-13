@@ -424,6 +424,10 @@ extern void TIMER3_IRQHandler (void);
 
 
 
+extern volatile int buttons_flag;
+
+extern unsigned short AD_current;
+
 // Function to extract bits between indices `start` and `end` (inclusive)
 // Parameters:
 // value - The 32-bit value from which the bits will be extracted
@@ -2182,6 +2186,10 @@ void joystick_init(void);
 
 
 
+
+extern volatile int buttons_flag;
+
+extern unsigned short AD_current;
 
 // Function to extract bits between indices `start` and `end` (inclusive)
 // Parameters:

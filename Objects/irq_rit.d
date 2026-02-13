@@ -5,4 +5,5 @@
   Source\RIT\RIT.h Source\RIT\..\led\led.h Source\RIT\..\sample.h \
   Source\RIT\..\RIT\RIT.h Source\RIT\..\timer\timer.h \
   Source\RIT\..\functions.h Source\RIT\..\button_EXINT\button.h \
-  Source\RIT\..\joystick\joystick.h
+  Source\RIT\..\joystick\joystick.h Source\RIT\..\GLCD\GLCD.h \
+  Source\RIT\..\TouchPanel\TouchPanel.h

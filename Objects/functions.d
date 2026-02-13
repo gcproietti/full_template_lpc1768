@@ -1,1 +1,1 @@
-./objects/functions.o: Source\functions.c
+./objects/functions.o: Source\functions.c Source\functions.h

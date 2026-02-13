@@ -2,7 +2,6 @@
 ".\objects\startup_lpc17xx.o"
 ".\objects\sample.o"
 ".\objects\functions.o"
-".\objects\utils.o"
 ".\objects\system_lpc17xx.o"
 ".\objects\funct_led.o"
 ".\objects\lib_led.o"
@@ -14,6 +13,12 @@
 ".\objects\asm_functs.o"
 ".\objects\irq_timer.o"
 ".\objects\lib_timer.o"
+".\objects\irq_adc.o"
+".\objects\lib_adc.o"
+".\objects\asciilib.o"
+".\objects\glcd.o"
+".\objects\hzlib.o"
+".\objects\touchpanel.o"
 --strict --scatter ".\Objects\sample_JOYSTICK.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

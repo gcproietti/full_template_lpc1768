@@ -427,6 +427,10 @@ extern void TIMER3_IRQHandler (void);
 
 
 
+extern volatile int buttons_flag;
+
+extern unsigned short AD_current;
+
 // Function to extract bits between indices `start` and `end` (inclusive)
 // Parameters:
 // value - The 32-bit value from which the bits will be extracted
@@ -2175,22 +2179,75 @@ void EINT2_IRQHandler(void);
 # 1 "Source\\joystick/joystick.h" 1
 # 12 "Source\\joystick/joystick.h"
 void joystick_init(void);
-# 8 "Source\\sample.h" 2
+# 9 "Source\\sample.h" 2
+# 1 "Source\\GLCD/GLCD.h" 1
+# 90 "Source\\GLCD/GLCD.h"
+void LCD_Initialization(void);
+void LCD_Clear(uint16_t Color);
+uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
+void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point);
+void LCD_DrawLine( uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1 , uint16_t color );
+void PutChar( uint16_t Xpos, uint16_t Ypos, uint8_t ASCI, uint16_t charColor, uint16_t bkColor );
+void GUI_Text(uint16_t Xpos, uint16_t Ypos, uint8_t *str,uint16_t Color, uint16_t bkColor);
+# 10 "Source\\sample.h" 2
+# 1 "Source\\TouchPanel/TouchPanel.h" 1
+# 30 "Source\\TouchPanel/TouchPanel.h"
+typedef struct POINT
+{
+   uint16_t x;
+   uint16_t y;
+}Coordinate;
+
+
+typedef struct Matrix
+{
+long double An,
+            Bn,
+            Cn,
+            Dn,
+            En,
+            Fn,
+            Divider ;
+} Matrix ;
+
+
+extern Coordinate ScreenSample[3];
+extern Coordinate DisplaySample[3];
+extern Matrix matrix ;
+extern Coordinate display ;
+# 76 "Source\\TouchPanel/TouchPanel.h"
+void TP_Init(void);
+Coordinate *Read_Ads7846(void);
+void TouchPanel_Calibrate(void);
+void DrawCross(uint16_t Xpos,uint16_t Ypos);
+void TP_DrawPoint(uint16_t Xpos,uint16_t Ypos);
+uint8_t setCalibrationMatrix( Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr);
+uint8_t getDisplayPoint(Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr );
+# 10 "Source\\sample.h" 2
 # 6 "Source/sample.c" 2
-
-
-
-
-extern volatile int buttons_flag;
-# 22 "Source/sample.c"
+# 20 "Source/sample.c"
 int main (void) {
-    SystemInit();
-    LED_init();
-    BUTTON_init();
-    joystick_init();
+ SystemInit();
+ LED_init();
+ BUTTON_init();
+ joystick_init();
+ ADC_init();
 
-  set_RIT_with_period(0.05);
-    enable_RIT();
+ // LCD and TouchPanel configuration
+ LCD_Initialization();
+  //TP_Init();
+ //TouchPanel_Calibrate();
+ LCD_Clear(0x0000);
+ //--------------------------------
 
-while(1){ }
+ set_RIT_with_period(0.05);
+ enable_RIT();
+
+//while(1){}
+
+ ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCON |= 0x1;
+ ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCON &= ~(0x2);
+ ((SCB_Type *) ((0xE000E000UL) + 0x0D00UL) )->SCR |= 0x2;
+
+ __asm("wfi");
 }

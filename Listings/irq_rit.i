@@ -2158,6 +2158,10 @@ extern void TIMER3_IRQHandler (void);
 
 
 
+extern volatile int buttons_flag;
+
+extern unsigned short AD_current;
+
 // Function to extract bits between indices `start` and `end` (inclusive)
 // Parameters:
 // value - The 32-bit value from which the bits will be extracted
@@ -2190,7 +2194,51 @@ void EINT2_IRQHandler(void);
 # 1 "Source/RIT\\..\\joystick/joystick.h" 1
 # 12 "Source/RIT\\..\\joystick/joystick.h"
 void joystick_init(void);
-# 8 "Source/RIT\\../sample.h" 2
+# 9 "Source/RIT\\../sample.h" 2
+# 1 "Source/RIT\\..\\GLCD/GLCD.h" 1
+# 90 "Source/RIT\\..\\GLCD/GLCD.h"
+void LCD_Initialization(void);
+void LCD_Clear(uint16_t Color);
+uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
+void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point);
+void LCD_DrawLine( uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1 , uint16_t color );
+void PutChar( uint16_t Xpos, uint16_t Ypos, uint8_t ASCI, uint16_t charColor, uint16_t bkColor );
+void GUI_Text(uint16_t Xpos, uint16_t Ypos, uint8_t *str,uint16_t Color, uint16_t bkColor);
+# 10 "Source/RIT\\../sample.h" 2
+# 1 "Source/RIT\\..\\TouchPanel/TouchPanel.h" 1
+# 30 "Source/RIT\\..\\TouchPanel/TouchPanel.h"
+typedef struct POINT
+{
+   uint16_t x;
+   uint16_t y;
+}Coordinate;
+
+
+typedef struct Matrix
+{
+long double An,
+            Bn,
+            Cn,
+            Dn,
+            En,
+            Fn,
+            Divider ;
+} Matrix ;
+
+
+extern Coordinate ScreenSample[3];
+extern Coordinate DisplaySample[3];
+extern Matrix matrix ;
+extern Coordinate display ;
+# 76 "Source/RIT\\..\\TouchPanel/TouchPanel.h"
+void TP_Init(void);
+Coordinate *Read_Ads7846(void);
+void TouchPanel_Calibrate(void);
+void DrawCross(uint16_t Xpos,uint16_t Ypos);
+void TP_DrawPoint(uint16_t Xpos,uint16_t Ypos);
+uint8_t setCalibrationMatrix( Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr);
+uint8_t getDisplayPoint(Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr );
+# 10 "Source/RIT\\../sample.h" 2
 # 14 "Source/RIT/IRQ_RIT.c" 2
 
 
@@ -2230,6 +2278,8 @@ void RIT_IRQHandler(void)
  unsigned char UP_RIGHT_activated = 0;
  unsigned char DOWN_LEFT_activated = 0;
  unsigned char DOWN_RIGHT_activated = 0;
+
+ ADC_start_conversion();
 
 
 
@@ -2339,7 +2389,6 @@ void RIT_IRQHandler(void)
    case 1:
     //short press
     //your code
-
     //for just enabling up-left and not up-left + left + up without flags
     //((LPC_RIT_TypeDef *) ((0x40080000UL) + 0x30000) )->RICTRL |= 0x1;
     //return;
@@ -2411,7 +2460,6 @@ void RIT_IRQHandler(void)
    case 1:
     //short press
     //your code
-
     //for just enabling down-left and not down-left + down + left without flags
     //((LPC_RIT_TypeDef *) ((0x40080000UL) + 0x30000) )->RICTRL |= 0x1;
     //return;
@@ -2447,7 +2495,6 @@ void RIT_IRQHandler(void)
    case 1:
     //short press
     //your code
-
     //for just enabling down-right and not down-left + down + right without flags
     //((LPC_RIT_TypeDef *) ((0x40080000UL) + 0x30000) )->RICTRL |= 0x1;
     //return;

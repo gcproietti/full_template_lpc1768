@@ -59,6 +59,8 @@ void RIT_IRQHandler(void)
 	unsigned char DOWN_LEFT_activated = 0;
 	unsigned char DOWN_RIGHT_activated = 0;
 	
+	ADC_start_conversion();
+	
 	/* INT0 */
 	
 	if(down_0 !=0) {			/* INT0 */
@@ -167,7 +169,6 @@ void RIT_IRQHandler(void)
 			case 1:				
 				//short press
 				//your code	
-							
 				//for just enabling up-left and not up-left + left + up without flags
 				//LPC_RIT->RICTRL |= 0x1;	/* clear interrupt flag */
 				//return;					
@@ -203,7 +204,7 @@ void RIT_IRQHandler(void)
 			case 1:				
 				//short press
 				//your code	
-				
+
 				//for just enabling up-right and not up-right + right + up without flags
 				//LPC_RIT->RICTRL |= 0x1;	/* clear interrupt flag */
 				//return;	
@@ -238,8 +239,7 @@ void RIT_IRQHandler(void)
 		switch(J_down_left){
 			case 1:				
 				//short press
-				//your code	
-										
+				//your code			
 				//for just enabling down-left and not down-left + down + left without flags
 				//LPC_RIT->RICTRL |= 0x1;	/* clear interrupt flag */
 				//return;	
@@ -275,7 +275,6 @@ void RIT_IRQHandler(void)
 			case 1:				
 				//short press
 				//your code	
-				
 				//for just enabling down-right and not down-left + down + right without flags
 				//LPC_RIT->RICTRL |= 0x1;	/* clear interrupt flag */
 				//return;
