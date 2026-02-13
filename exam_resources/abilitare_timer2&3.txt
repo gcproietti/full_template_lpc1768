@@ -1,0 +1,6 @@
+*Abilitare timer 2 e timer3*
+1. aprire “_system_LPC17xx.c_”
+2. ⁠Andare (in basso) su “_configuration Wizard_”
+3. ⁠Aprire menù “_Clock Configuration_”
+4. ⁠Aprire menù “_Power Control for Peripherals Register (PCONP)_”
+5. ⁠Abilitare: “_PCTIM2: Timer 2 power/clock enable_” e “_PCTIM3: Timer 3 power/clock enable_”
