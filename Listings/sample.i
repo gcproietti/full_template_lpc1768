@@ -5,10 +5,6 @@
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/sample.c" 2
-
-
-
-
 # 1 "Source\\sample.h" 1
 # 1 "C:\\Users\\giach\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 1 3
 # 53 "C:\\Users\\giach\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
@@ -2224,8 +2220,8 @@ void TP_DrawPoint(uint16_t Xpos,uint16_t Ypos);
 uint8_t setCalibrationMatrix( Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr);
 uint8_t getDisplayPoint(Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr );
 # 10 "Source\\sample.h" 2
-# 6 "Source/sample.c" 2
-# 20 "Source/sample.c"
+# 2 "Source/sample.c" 2
+# 11 "Source/sample.c"
 int main (void) {
  SystemInit();
  LED_init();
@@ -2233,15 +2229,16 @@ int main (void) {
  joystick_init();
  ADC_init();
 
- // LCD and TouchPanel configuration
- LCD_Initialization();
-  //TP_Init();
+ //----LCD and TouchPanel configuration----
+ //LCD_Initialization();
+ //TP_Init();
  //TouchPanel_Calibrate();
- LCD_Clear(0x0000);
- //--------------------------------
+ //LCD_Clear(0x0000);
+ //----------------------------------------
 
  set_RIT_with_period(0.05);
  enable_RIT();
+
 
 //while(1){}
 
